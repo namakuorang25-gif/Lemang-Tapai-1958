@@ -1,0 +1,38 @@
+{
+  "name": "lemang-tapai-1958",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n FRONTEND,BACKEND \"npm run dev:frontend\" \"npm run dev:backend\"",
+
+    "dev:frontend": "vite",
+    "dev:backend": "tsx watch server/server.ts",
+
+    "build": "vue-tsc -b && vite build && npm run build:backend",
+    "build:backend": "tsc -p server/tsconfig.json",
+
+    "preview": "vite preview",
+    "start": "node dist-server/server.js"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.8",
+    "mysql2": "^3.24.6",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@vitejs/devtools": "^0.8.3",
+    "@vitejs/devtools-rolldown": "^0.8.3",
+    "@vitejs/devtools-vite": "^0.8.3",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/tsconfig": "^0.9.1",
+    "concurrently": "^10.0.7",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.0",
+    "vue-tsc": "^3.3.14"
+  }
+}
